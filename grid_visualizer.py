@@ -3,10 +3,11 @@ import numpy as np
 from matplotlib.widgets import Button
 
 class GridVisualizer():
-    def __init__(self, size=10, pathfinding_func=None):
-        self.size = size
+    def __init__(self, grid, pathfinding_func=None):
+        self.grid = grid
+        self.rows = len(grid)
+        self.cols = len(grid[0])
         self.pathfinding_func = pathfinding_func
-        self.grid = [[False] * size for _ in range(size)]
         
         self.fig = plt.figure(figsize=(6, 7))
         self.fig.canvas.manager.set_window_title('Pathfinder')
@@ -33,8 +34,8 @@ class GridVisualizer():
         self.ax.imshow(grid_array, cmap='gray_r', vmin=0, vmax=1, 
                       interpolation='nearest')
         
-        self.ax.set_xticks(np.arange(-0.5, self.size, 1), minor=True)
-        self.ax.set_yticks(np.arange(-0.5, self.size, 1), minor=True)
+        self.ax.set_xticks(np.arange(-0.5, self.cols, 1), minor=True)
+        self.ax.set_yticks(np.arange(-0.5, self.rows, 1), minor=True)
         self.ax.grid(which='minor', color='gray', linestyle='-', linewidth=1)
         
         self.ax.set_xticks([])
@@ -48,8 +49,10 @@ class GridVisualizer():
             
         col = int(round(event.xdata))
         row = int(round(event.ydata))
+        is_start_cell = row == col == 0
+        is_target_cell = row == self.rows - 1 and col == self.cols - 1
         
-        if 0 <= row < self.size and 0 <= col < self.size and not (row == col == 0 or row == col == self.size - 1):
+        if 0 <= row < self.rows and 0 <= col < self.cols and not (is_start_cell or is_target_cell):
             self.grid[row][col] = not self.grid[row][col]
             self.draw()
     
@@ -60,7 +63,7 @@ class GridVisualizer():
         plt.draw()
         
     def reset(self, event):
-        self.grid = [[False] * self.size for _ in range(self.size)]
+        self.grid = [[False] * self.cols for _ in range(self.rows)]
         self.draw()
         
     def find_path(self, event):
