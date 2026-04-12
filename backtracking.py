@@ -37,9 +37,6 @@ class Maze():
         if path is None:
             path = []
         
-        if self.is_solving_path(path):
-            return path
-        
         extended_path = [*path, cell]
         
         if self.is_solving_path(extended_path):
@@ -47,10 +44,6 @@ class Maze():
             return extended_path
         
         eligible_neighbors = self.list_eligible_neighbors(cell, path)
-
-        if len(eligible_neighbors) == 0:
-            # We reached a dead end
-            return None
         
         for neighbor_cell in eligible_neighbors:
             backtracked_path = self.backtrack(neighbor_cell, extended_path)

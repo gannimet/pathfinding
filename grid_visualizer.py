@@ -22,7 +22,7 @@ class GridVisualizer():
         self.btn_reset.on_clicked(self.reset)
         self.btn_findpath.on_clicked(self.find_path)
         
-        self.fig.canvas.mpl_connect('button_press_event', self.on_click)
+        self.fig.canvas.mpl_connect('button_press_event', self.on_grid_click)
         
         self.draw()
         
@@ -43,7 +43,7 @@ class GridVisualizer():
         
         plt.draw()
         
-    def on_click(self, event):
+    def on_grid_click(self, event):
         if event.inaxes != self.ax:
             return
             
@@ -56,7 +56,7 @@ class GridVisualizer():
             self.grid[row][col] = not self.grid[row][col]
             self.draw()
     
-    def markWaypoints(self, waypoints):
+    def mark_waypoints(self, waypoints):
         for row, col in waypoints:
             self.ax.plot(col, row, 'go', markersize=15)
         
@@ -72,7 +72,7 @@ class GridVisualizer():
             
         waypoints = self.pathfinding_func(self.grid)
         self.draw()
-        self.markWaypoints(waypoints)
+        self.mark_waypoints(waypoints)
         
     def show(self):
         plt.show()
